@@ -6,20 +6,20 @@
 /*   By: irabelo <irabelo@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 23:00:06 by irabelo           #+#    #+#             */
-/*   Updated: 2026/11/19 18:32:16 by irabelo          ###   ########.fr       */
+/*   Updated: 2026/11/23 19:46:06 by irabelo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_is_valid_type(char c)
+static int	ft_is_valid_type(char type)
 {
 	size_t	offset;
 
 	offset = 0;
 	while (TYPESET[offset])
 	{
-		if (TYPESET[offset] == c)
+		if (TYPESET[offset] == type)
 			return (1);
 		offset++;
 	}
@@ -49,27 +49,27 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	args;
 	int		count;
-	int		ret;
+	int		written;
 
 	if (!format)
 		return (-1);
 	va_start(args, format);
 	count = 0;
-	ret = 0;
-	while (*format && ret != -1)
+	written = 0;
+	while (*format && written != -1)
 	{
 		if (*format == '%' && ft_is_valid_type(*(format + 1)))
 		{
 			format++;
-			ret = ft_print_type(*format, &args);
+			written = ft_print_type(*format, &args);
 		}
 		else
-			ret = ft_putchar(*format);
-		count += ret;
+			written = ft_putchar(*format);
+		count += written;
 		format++;
 	}
 	va_end(args);
-	if (ret == -1)
+	if (written == -1)
 		return (-1);
 	return (count);
 }
