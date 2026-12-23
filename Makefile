@@ -1,13 +1,20 @@
 NAME	= libftprintf.a
 
 CC		= cc
-CFLAGS	= -Wall -Wextra -Werror
+CFLAGS	= -Wall -Wextra -Werror -I./includes/
+
+HEADER	= includes/ft_printf.h
 
 AR		= ar rcs
 RM		= rm -f
 
-SRCS	= ft_printf.c $(addprefix srcs/, $(addsuffix .c, ft_putchar ft_putstr \
-		  ft_putnbr ft_putunbr ft_puthex ft_putptr))
+SRCS	= src/ft_printf.c \
+		  src/put_character.c \
+		  src/put_string.c \
+		  src/put_number.c \
+		  src/put_unsigned.c \
+		  src/put_hex.c \
+		  src/put_pointer.c
 
 OBJS	= $(SRCS:.c=.o)
 
@@ -16,8 +23,8 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) $@ $^
 
-%.o: %.c includes/ft_printf.h
-	$(CC) $(CFLAGS) -I./includes/ -c $< -o $@
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	$(RM) $(OBJS)

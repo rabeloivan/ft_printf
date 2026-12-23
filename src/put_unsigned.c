@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putunbr.c                                       :+:      :+:    :+:   */
+/*   put_unsigned.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: irabelo <irabelo@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 23:10:04 by irabelo           #+#    #+#             */
-/*   Updated: 2026/11/19 18:30:18 by irabelo          ###   ########.fr       */
+/*   Updated: 2026/12/23 18:23:41 by irabelo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putunbr(unsigned int nbr)
+int	put_unsigned(unsigned int nbr)
 {
 	int	count;
 	int	written;
@@ -20,12 +20,12 @@ int	ft_putunbr(unsigned int nbr)
 	count = 0;
 	if (nbr > 9)
 	{
-		count = ft_putunbr(nbr / 10);
-		if (count == -1)
-			return (-1);
+		count = put_unsigned(nbr / 10);
+		if (count == WRITE_ERROR)
+			return (WRITE_ERROR);
 	}
-	written = ft_putchar((nbr % 10) + '0');
-	if (written != 1)
-		return (-1);
+	written = put_character((nbr % 10) + '0');
+	if (written == WRITE_ERROR)
+		return (WRITE_ERROR);
 	return (count + written);
 }

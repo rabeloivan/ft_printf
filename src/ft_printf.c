@@ -6,43 +6,43 @@
 /*   By: irabelo <irabelo@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 23:00:06 by irabelo           #+#    #+#             */
-/*   Updated: 2026/11/23 19:46:06 by irabelo          ###   ########.fr       */
+/*   Updated: 2026/12/23 18:23:11 by irabelo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_is_valid_type(char type)
+static bool	is_valid_type(char type)
 {
-	size_t	offset;
+	size_t	pos;
 
-	offset = 0;
-	while (TYPESET[offset])
+	pos = 0;
+	while (VALID_TYPES[pos])
 	{
-		if (TYPESET[offset] == type)
-			return (1);
-		offset++;
+		if (VALID_TYPES[pos] == type)
+			return (true);
+		pos++;
 	}
-	return (0);
+	return (false);
 }
 
-static int	ft_print_type(char type, va_list *args)
+static int	print_type(char type, va_list *args)
 {
 	if (type == 'c')
-		return (ft_putchar(va_arg(*args, int)));
+		return (put_character(va_arg(*args, int)));
 	if (type == 's')
-		return (ft_putstr(va_arg(*args, char *)));
+		return (put_string(va_arg(*args, char *)));
 	if (type == 'p')
-		return (ft_putptr(va_arg(*args, void *)));
+		return (put_pointer(va_arg(*args, void *)));
 	if (type == 'd' || type == 'i')
-		return (ft_putnbr(va_arg(*args, int)));
+		return (put_number(va_arg(*args, int)));
 	if (type == 'u')
-		return (ft_putunbr(va_arg(*args, unsigned int)));
+		return (put_unsigned(va_arg(*args, unsigned int)));
 	if (type == 'x')
-		return (ft_puthex(va_arg(*args, unsigned int), HEX_LOWER));
+		return (put_hex(va_arg(*args, unsigned int), HEX_LOWER));
 	if (type == 'X')
-		return (ft_puthex(va_arg(*args, unsigned int), HEX_UPPER));
-	return (ft_putchar('%'));
+		return (put_hex(va_arg(*args, unsigned int), HEX_UPPER));
+	return (put_character('%'));
 }
 
 int	ft_printf(const char *format, ...)
@@ -56,20 +56,20 @@ int	ft_printf(const char *format, ...)
 	va_start(args, format);
 	count = 0;
 	written = 0;
-	while (*format && written != -1)
+	while (*format && written != WRITE_ERROR)
 	{
-		if (*format == '%' && ft_is_valid_type(*(format + 1)))
+		if (*format == '%' && is_valid_type(*(format + 1)))
 		{
 			format++;
-			written = ft_print_type(*format, &args);
+			written = print_type(*format, &args);
 		}
 		else
-			written = ft_putchar(*format);
+			written = put_character(*format);
 		count += written;
 		format++;
 	}
 	va_end(args);
-	if (written == -1)
-		return (-1);
+	if (written == WRITE_ERROR)
+		return (WRITE_ERROR);
 	return (count);
 }

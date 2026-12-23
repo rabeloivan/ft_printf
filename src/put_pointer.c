@@ -1,39 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putnbr.c                                        :+:      :+:    :+:   */
+/*   put_pointer.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: irabelo <irabelo@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/18 23:09:41 by irabelo           #+#    #+#             */
-/*   Updated: 2026/11/19 15:16:45 by irabelo          ###   ########.fr       */
+/*   Created: 2026/11/18 23:10:12 by irabelo           #+#    #+#             */
+/*   Updated: 2026/12/23 18:23:35 by irabelo          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr(int nbr)
+int	put_pointer(const void *ptr)
 {
-	long	num;
-	int		count;
-	int		written;
+	int	count;
+	int	written;
 
-	num = (long)nbr;
-	if (num < 0)
-	{
-		num = -num;
-		if (ft_putchar('-') != 1)
-			return (-1);
-	}
-	count = 0;
-	if (num > 9)
-	{
-		count = ft_putnbr(num / 10);
-		if (count == -1)
-			return (-1);
-	}
-	written = ft_putchar((num % 10) + '0');
-	if (written != 1)
-		return (-1);
-	return (count + written + (nbr < 0));
+	if (!ptr)
+		return (put_string("(nil)"));
+	count = put_string("0x");
+	if (count == WRITE_ERROR)
+		return (WRITE_ERROR);
+	written = put_hex((uintptr_t)ptr, HEX_LOWER);
+	if (written == WRITE_ERROR)
+		return (WRITE_ERROR);
+	return (count + written);
 }
